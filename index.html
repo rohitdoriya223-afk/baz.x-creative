@@ -268,7 +268,9 @@ body.ready .scroll-hint{transform:none}
 .contact{text-align:center;padding-top:0;background:radial-gradient(58% 66% at 50% 0%,rgba(20,83,45,.10),transparent 62%)}
 .contact h2{font-size:clamp(1.9rem,5vw,3rem);text-transform:uppercase;letter-spacing:.04em}
 .contact-icons{display:flex;justify-content:center;gap:clamp(22px,6vw,48px);margin-top:34px;flex-wrap:wrap}
-.c-icon{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:76px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.c-icon{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:76px;padding:6px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.contact-mail{display:inline-block;margin-top:26px;padding:8px 6px;font-size:.92rem;font-weight:600;letter-spacing:.02em;color:var(--accent2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(20,83,45,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.contact-mail:hover{text-decoration-color:var(--accent2)}
 .c-icon .ring{width:54px;height:54px;border-radius:50%;border:1px solid rgba(20,83,45,.45);display:grid;place-items:center;transition:background .3s,transform .3s,border-color .3s}
 .c-icon svg{width:22px;height:22px}
 .c-icon:hover{color:var(--accent2)}
@@ -463,10 +465,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     <a class="c-icon" href="https://www.instagram.com/baz.x_creative/" target="_blank" rel="noopener" aria-label="Instagram">
       <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
       Instagram</a>
-    <a class="c-icon" href="mailto:bazxcreation@gmail.com" aria-label="Email">
+    <a class="c-icon" href="mailto:bazxcreation@gmail.com?subject=Project%20Enquiry" aria-label="Email bazxcreation@gmail.com">
       <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
       Email</a>
   </div>
+  <a class="contact-mail" href="mailto:bazxcreation@gmail.com?subject=Project%20Enquiry">bazxcreation@gmail.com</a>
 </div></section>
 
 <footer><div class="wrap foot-in">
