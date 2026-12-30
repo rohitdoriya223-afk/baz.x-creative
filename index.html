@@ -510,7 +510,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     <div class="kicker">Client Project — SELVA</div>
     <h2 class="ov-title">Brand <span>Guidelines</span></h2>
     <p class="ov-lead">Logo, colour, type and packaging — one system for the full SELVA range. Scroll through all 10 pages.</p>
-    <div class="guide-pages-list" id="guidePages"></div>
+    <div class="guide-pages-list" id="guidePages">
+      <figure class="guide-page"><img src="assets/guide-page-01.jpg" alt="SELVA Brand Guidelines — page 1 of 10" loading="lazy" decoding="async"><figcaption>Page 1 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-02.jpg" alt="SELVA Brand Guidelines — page 2 of 10" loading="lazy" decoding="async"><figcaption>Page 2 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-03.jpg" alt="SELVA Brand Guidelines — page 3 of 10" loading="lazy" decoding="async"><figcaption>Page 3 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-04.jpg" alt="SELVA Brand Guidelines — page 4 of 10" loading="lazy" decoding="async"><figcaption>Page 4 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-05.jpg" alt="SELVA Brand Guidelines — page 5 of 10" loading="lazy" decoding="async"><figcaption>Page 5 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-06.jpg" alt="SELVA Brand Guidelines — page 6 of 10" loading="lazy" decoding="async"><figcaption>Page 6 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-07.jpg" alt="SELVA Brand Guidelines — page 7 of 10" loading="lazy" decoding="async"><figcaption>Page 7 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-08.jpg" alt="SELVA Brand Guidelines — page 8 of 10" loading="lazy" decoding="async"><figcaption>Page 8 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-09.jpg" alt="SELVA Brand Guidelines — page 9 of 10" loading="lazy" decoding="async"><figcaption>Page 9 / 10</figcaption></figure>
+      <figure class="guide-page"><img src="assets/guide-page-10.jpg" alt="SELVA Brand Guidelines — page 10 of 10" loading="lazy" decoding="async"><figcaption>Page 10 / 10</figcaption></figure>
+    </div>
     <div style="text-align:center">
       <a class="guide-pdf-link" href="assets/5bc8ea6108b7da73.pdf" download>Download PDF ↓</a>
     </div>
@@ -564,11 +575,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     return '<button class="shot'+(g.wide?" wide":"")+'" data-lightbox="'+g.src+'" data-cap="SELVA — '+g.label+' (client project)">'
       + '<img src="'+g.src+'" alt="SELVA '+g.label+'" loading="lazy">'
       + '<figcaption>'+g.label+'<span>'+g.tag+'</span></figcaption></button>';
-  }).join("");
-  document.getElementById("guidePages").innerHTML = [1,2,3,4,5,6,7,8,9,10].map(function(n){
-    var nn = (n < 10 ? "0" : "") + n;
-    return '<figure class="guide-page"><img src="assets/guide-page-' + nn + '.jpg" alt="SELVA Brand Guidelines — page ' + n + ' of 10" loading="lazy">'
-      + '<figcaption>Page ' + n + ' / 10</figcaption></figure>';
   }).join("");
   var ORBIT = [
     {src:"assets/21dbce4c10aef5e9.jpg",label:"Serum",open:true,alt:"SELVA Hydrating Serum packaging — client project"},
