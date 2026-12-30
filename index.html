@@ -110,6 +110,8 @@ body.ready .scroll-hint{transform:none}
 .layer img{width:100%;height:100%;object-fit:cover;object-position:center 38%;
   transition:transform .9s cubic-bezier(.22,1,.36,1)}
 .layer:hover img{transform:scale(1.04)}
+.layer-video .shot-wrap{background:radial-gradient(120% 90% at 50% 42%,#0b3d2a,#04170f)}
+.layer video{width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}
 .layer-copy{position:relative;z-index:2;background:var(--bg2);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
   padding:clamp(18px,3vw,26px) clamp(20px,3.4vw,30px) clamp(20px,3.4vw,28px)}
 .layer-copy h3{font-size:clamp(1.4rem,4.2vw,2rem);text-transform:uppercase}
@@ -117,6 +119,7 @@ body.ready .scroll-hint{transform:none}
 .layer-copy .arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(18,22,18,.3);
   display:grid;place-items:center;font-size:1rem;transition:background .25s,color .25s,border-color .25s}
 .layer:hover .arrow{background:var(--accent);color:#fff;border-color:var(--accent)}
+.layer-copy .arrow.play{font-size:.8rem;text-indent:2px}
 .slider-bar{display:flex;align-items:center;gap:18px;margin-top:2px}
 .progress{flex:1;height:2px;background:rgba(18,22,18,.14);border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;width:25%;background:var(--accent);transition:transform .3s ease}
@@ -380,6 +383,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
           <span class="arrow" aria-hidden="true">↗</span>
         </span>
       </button>
+      <button class="layer layer-video" data-video="assets/b38b2523c0ca9b85.mp4" aria-haspopup="dialog" aria-label="AI 3D Motion — watch New Year 2027 video fullscreen with sound">
+        <span class="shot-wrap"><video src="assets/b38b2523c0ca9b85.mp4" poster="assets/325835b6ca5c3087.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+        <span class="layer-copy">
+          <span><h3>AI 3D Motion</h3>
+          <p>New Year 2027 — motion film</p></span>
+          <span class="arrow play" aria-hidden="true">▶</span>
+        </span>
+      </button>
     </div>
     <div class="slider-bar">
       <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -414,10 +425,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
       <span class="guide-open">Open guidelines ↗</span>
     </div>
     <div class="guide-pages">
-      <img src="assets/a5293970258a1041.jpg" alt="SELVA Brand Guidelines cover" loading="lazy">
-      <img src="assets/8cc22330eb2bcbad.jpg" alt="SELVA logo rules page" loading="lazy">
-      <img src="assets/70f8ec21c8947abc.jpg" alt="SELVA colour palette page" loading="lazy">
-      <img src="assets/8db95c087283e7dd.jpg" alt="SELVA packaging rules page" loading="lazy">
+      <img src="assets/guide-page-01.jpg" alt="SELVA Brand Guidelines cover" loading="lazy">
+      <img src="assets/guide-page-03.jpg" alt="SELVA logo rules page" loading="lazy">
+      <img src="assets/guide-page-04.jpg" alt="SELVA colour palette page" loading="lazy">
+      <img src="assets/guide-page-06.jpg" alt="SELVA packaging rules page" loading="lazy">
     </div>
   </button>
 </div></section>
@@ -491,7 +502,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     <h3 class="ov-h">All <span>mockups</span></h3>
     <div class="gallery" id="gallery"></div>
     <button class="ov-guide" data-open-guide aria-haspopup="dialog" aria-label="Open SELVA Brand Guidelines">
-      <img src="assets/a5293970258a1041.jpg" alt="" loading="lazy">
+      <img src="assets/guide-page-01.jpg" alt="" loading="lazy">
       <span><span class="og-t">Brand Guidelines</span>
       <span class="og-s">Logo, colour, type &amp; packaging — 10 pages</span></span>
       <span class="og-arrow" aria-hidden="true">↗</span>
@@ -661,7 +672,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     voSound.classList.toggle("on", on);
     voSound.setAttribute("aria-pressed", on ? "true" : "false");
     voSound.querySelector("span").textContent = on ? "Sound on" : "Sound off";
-    var title = openState ? openState.film.querySelector("h3").textContent : "";
+    var title = openState ? openState.title : "";
     voSound.setAttribute("aria-label", (on ? "Turn sound off for " : "Turn sound on for ") + title);
   }
   function closePlayer(){
@@ -674,15 +685,19 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
       }catch(err){}
     }
     nativeFs = false;
-    try{ if(voVideo.currentTime) st.vid.currentTime = voVideo.currentTime; }catch(err){}
+    var endTime = voVideo.currentTime || 0;
+    if(st.vid){ try{ if(endTime) st.vid.currentTime = endTime; }catch(err){} }
     voVideo.pause();
     voVideo.removeAttribute("src");
     voVideo.load();
     videoOverlay.classList.remove("open");
     lockPage(false);
-    setSound(st.film, false);
-    st.film.dataset.userPaused = "";
-    var pr = st.vid.play(); if(pr && pr.catch) pr.catch(function(){});
+    if(st.film){
+      setSound(st.film, false);
+      st.film.dataset.userPaused = "";
+      var pr = st.vid.play(); if(pr && pr.catch) pr.catch(function(){});
+    }
+    if(st.onClose) st.onClose(endTime);
     st.frame.focus({preventScroll:true});
     setTimeout(function(){ closingPlayer = false; }, 60);
   }
@@ -723,6 +738,48 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   voVideo.addEventListener("timeupdate", function(){
     if(voVideo.duration) voProg.style.width = (voVideo.currentTime / voVideo.duration * 100) + "%";
   });
+  /* Shared by the film frames and the AI 3D Motion work card: opens the
+     overlay player big with sound, trying native fullscreen on top. */
+  function openPlayerFor(opts){
+    if(openState) return;
+    filmEls.forEach(function(other){ setSound(other, false); });
+    if(opts.vid) opts.vid.pause();
+    var state = {film:opts.film || null, frame:opts.frame, vid:opts.vid || null,
+      title:opts.title || "", startTime:opts.startTime || 0, onClose:opts.onClose || null};
+    openState = state;
+    voPaused = false;
+    voDur.textContent = opts.dur || "";
+    voProg.style.width = "0";
+    voVideo.poster = opts.poster || "";
+    voVideo.src = opts.src;
+    setVoSound(true);
+    videoOverlay.classList.add("open");
+    lockPage(true);
+    var req = videoOverlay.requestFullscreen || videoOverlay.webkitRequestFullscreen;
+    if(req){
+      try{
+        var fp = req.call(videoOverlay);
+        if(fp && fp.catch) fp.catch(function(){ /* native blocked: overlay player stays */ });
+      }catch(err){ /* native blocked: overlay player stays */ }
+    }
+    /* Entering fullscreen can abort play() with AbortError; retry with sound
+       on. Only a real refusal (NotAllowedError) falls back to muted, where
+       the sound button can still unmute. */
+    (function playWithSound(tries){
+      var pr = voVideo.play();
+      if(pr && pr.catch) pr.catch(function(err){
+        if(err && err.name === "AbortError" && tries < 8){
+          setTimeout(function(){
+            if(openState === state && !voPaused) playWithSound(tries + 1);
+          }, 100);
+        } else if(openState === state) {
+          setVoSound(false);
+          var pr2 = voVideo.play(); if(pr2 && pr2.catch) pr2.catch(function(){});
+        }
+      });
+    })(0);
+    voClose.focus({preventScroll:true});
+  }
   filmEls.forEach(function(film){
     var frame = film.querySelector(".film-frame"), vid = film.querySelector("video");
     var btn = film.querySelector(".sound-btn"), dur = film.querySelector(".film-dur");
@@ -747,42 +804,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
       else { film.dataset.userPaused = "1"; vid.pause(); }
     }
     function openPlayer(){
-      if(openState) return;
-      filmEls.forEach(function(other){ setSound(other, false); });
-      vid.pause();
-      openState = {film:film, frame:frame, vid:vid, startTime:vid.currentTime || 0};
-      voPaused = false;
-      voDur.textContent = dur.textContent;
-      voProg.style.width = "0";
-      voVideo.poster = vid.poster;
-      voVideo.src = vid.currentSrc || vid.getAttribute("src");
-      setVoSound(true);
-      videoOverlay.classList.add("open");
-      lockPage(true);
-      var req = videoOverlay.requestFullscreen || videoOverlay.webkitRequestFullscreen;
-      if(req){
-        try{
-          var fp = req.call(videoOverlay);
-          if(fp && fp.catch) fp.catch(function(){ /* native blocked: overlay player stays */ });
-        }catch(err){ /* native blocked: overlay player stays */ }
-      }
-      /* Entering fullscreen can abort play() with AbortError; retry with sound
-         on. Only a real refusal (NotAllowedError) falls back to muted, where
-         the sound button can still unmute. */
-      (function playWithSound(tries){
-        var pr = voVideo.play();
-        if(pr && pr.catch) pr.catch(function(err){
-          if(err && err.name === "AbortError" && tries < 8){
-            setTimeout(function(){
-              if(openState && openState.film === film && !voPaused) playWithSound(tries + 1);
-            }, 100);
-          } else if(openState && openState.film === film) {
-            setVoSound(false);
-            var pr2 = voVideo.play(); if(pr2 && pr2.catch) pr2.catch(function(){});
-          }
-        });
-      })(0);
-      voClose.focus({preventScroll:true});
+      openPlayerFor({film:film, frame:frame, vid:vid,
+        title:film.querySelector("h3").textContent, dur:dur.textContent,
+        poster:vid.poster, src:vid.currentSrc || vid.getAttribute("src"),
+        startTime:vid.currentTime || 0});
     }
     if(closeBtn) closeBtn.addEventListener("click", function(e){
       e.stopPropagation();
@@ -902,10 +927,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   }
   var track = document.getElementById("track");
   var bar = document.getElementById("progressBar");
-  /* Endless slide: the three cards repeat in sets either side of the real
+  /* Endless slide: the cards repeat in sets either side of the real
      set, and the scroll position quietly jumps by whole sets (visually
      identical) long before either end is reached — so however far someone
-     slides, in either direction, the same three cards keep coming round. */
+     slides, in either direction, the same cards keep coming round. */
   var originals = Array.prototype.slice.call(track.querySelectorAll(".layer"));
   var SETS = 9, MID_SET = 4;
   function cloneSet(){
@@ -933,9 +958,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   }
   var layers = Array.prototype.slice.call(track.querySelectorAll(".layer"));
   var setWidth = 0, baseScroll = 0, lastCycle = 0, trackTouched = false;
+  /* The AI 3D Motion card carries the 2027 video: only the centred copy
+     plays (muted), keeping one shared playback position across clones. */
+  var trackVisible = false, cardVideoTime = 0;
+  layers.forEach(function(card){
+    var v = card.querySelector("video");
+    if(v) v.addEventListener("timeupdate", function(){
+      if(!v.paused) cardVideoTime = v.currentTime;
+    });
+  });
   function measureTrack(){
-    if(layers.length > 3){
-      setWidth = layers[3].getBoundingClientRect().left - layers[0].getBoundingClientRect().left;
+    if(layers.length > originals.length){
+      setWidth = layers[originals.length].getBoundingClientRect().left - layers[0].getBoundingClientRect().left;
     }
     var mid = layers[MID_SET * originals.length];
     var tr = track.getBoundingClientRect(), cr = mid.getBoundingClientRect();
@@ -960,20 +994,36 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
     if(setWidth){
       var cycle = ((track.scrollLeft - baseScroll) % setWidth + setWidth) % setWidth;
       lastCycle = cycle / setWidth;
-      bar.style.width = "33.333%";
-      bar.style.transform = "translateX(" + (lastCycle * 200) + "%)";
+      bar.style.width = (100 / originals.length) + "%";
+      bar.style.transform = "translateX(" + (lastCycle * (originals.length - 1) * 100) + "%)";
     }
     var tr = track.getBoundingClientRect();
     var centre = tr.left + tr.width / 2;
     var rects = layers.map(function(card){ return card.getBoundingClientRect(); });
+    var bestIdx = -1, bestD = Infinity;
     layers.forEach(function(card, i){
       var r = rects[i];
       var d = Math.min(1, Math.abs((r.left + r.width / 2) - centre) / (r.width * .85));
+      if(d < bestD){ bestD = d; bestIdx = i; }
       if(card._glass === undefined || Math.abs(card._glass - d) > .001){
         card._glass = d;
         card.style.setProperty("--glass", d.toFixed(3));
       }
       card.classList.toggle("is-center", d < .08);
+    });
+    layers.forEach(function(card, i){
+      var v = card.querySelector("video");
+      if(!v) return;
+      var shouldPlay = !reduced && trackVisible && !openState && i === bestIdx && bestD < .35;
+      if(shouldPlay){
+        if(v.paused){
+          try{ if(Math.abs(v.currentTime - cardVideoTime) > .4) v.currentTime = cardVideoTime; }catch(err){}
+          var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+        }
+      } else if(!v.paused){
+        cardVideoTime = v.currentTime || cardVideoTime;
+        v.pause();
+      }
     });
   }
   var trackRaf = 0;
@@ -1012,6 +1062,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   track.addEventListener("click", function(e){
     if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
   }, true);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ trackVisible = e.isIntersecting; });
+      syncTrack();
+    }, {threshold:.15}).observe(track);
+  } else trackVisible = true;
   centreTrack();
   requestAnimationFrame(function(){ if(!trackTouched) centreTrack(); });
   window.addEventListener("load", function(){ if(!trackTouched) centreTrack(); else syncTrack(); });
@@ -1039,6 +1095,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   }
   document.querySelectorAll("[data-open]").forEach(function(el){
     el.addEventListener("click", function(){ openOverlay(selvaCase); });
+  });
+  /* AI 3D Motion work card (and its clones): click opens the 2027 video
+     large/fullscreen with sound, like the other videos. */
+  document.querySelectorAll("[data-video]").forEach(function(card){
+    card.addEventListener("click", function(){
+      var v = card.querySelector("video");
+      openPlayerFor({frame:card, vid:v, title:"New Year 2027", dur:"0:27",
+        poster:"assets/325835b6ca5c3087.jpg", src:card.getAttribute("data-video"),
+        startTime:v ? (v.currentTime || cardVideoTime || 0) : 0,
+        onClose:function(t){ if(t) cardVideoTime = t; syncTrack(); }});
+    });
   });
   document.querySelectorAll("[data-open-guide]").forEach(function(el){
     el.addEventListener("click", function(){ openOverlay(guideCase); });
