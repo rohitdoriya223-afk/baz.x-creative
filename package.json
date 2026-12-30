@@ -1,0 +1,7 @@
+{
+  "name": "baz-x-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  }
+}
