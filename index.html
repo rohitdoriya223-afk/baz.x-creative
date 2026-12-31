@@ -862,7 +862,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + max(env(safe-
   function goTo(sel){
     var target = document.querySelector(sel);
     if(!target) return;
-    if(lenis) lenis.scrollTo(target, {offset:-10, duration:1});
+    /* Lenis scrollTo ignores CSS scroll-margin-top, so subtract the fixed
+       header height (+ breathing room) here or section headings land
+       hidden behind the header. #top goes to the very top. */
+    var navEl = document.querySelector("nav");
+    var headerH = navEl ? navEl.offsetHeight : 80;
+    var offset = (sel === "#top") ? 0 : -(headerH + 28);
+    if(lenis) lenis.scrollTo(target, {offset:offset, duration:1});
     else target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
   }
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
